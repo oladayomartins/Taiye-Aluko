@@ -17,5 +17,5 @@ Search and AI files: `sitemap.xml`, `robots.txt`, `llms.txt`.
 Preview locally:
 
 ```bash
-python3 -m http.server 8123
+npx serve .   # supports the clean URLs used on the live site
 ```

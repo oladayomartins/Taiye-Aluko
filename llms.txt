@@ -26,15 +26,15 @@
 
 ## Pages
 
-- [Home](https://taiyealuko.com/): overview of Coach T and her work.
-- [About](https://taiyealuko.com/about.html): full biography, roles, training and credentials.
-- [Services](https://taiyealuko.com/services.html): all services, how coaching works, and frequently asked questions.
-- [Videos](https://taiyealuko.com/videos.html): every episode of Transformation Timeout with Taiye.
-- [Contact](https://taiyealuko.com/contact.html): book a session or invite Coach T to speak.
+- [Home](https://www.taiyealuko.com/): overview of Coach T and her work.
+- [About](https://www.taiyealuko.com/about): full biography, roles, training and credentials.
+- [Services](https://www.taiyealuko.com/services): all services, how coaching works, and frequently asked questions.
+- [Videos](https://www.taiyealuko.com/videos): every episode of Transformation Timeout with Taiye.
+- [Contact](https://www.taiyealuko.com/contact): book a session or invite Coach T to speak.
 
 ## Contact
 
-- Website: https://taiyealuko.com/
+- Website: https://www.taiyealuko.com/
 
 - Email: raregemscc@gmail.com
 - Phone: +234 905 925 0546
