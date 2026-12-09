@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Taiye Aluko (Coach T)</title>
+<meta name="description" content="This page could not be found.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Instrument+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#8785EE;          /* brand */
+    --pink:#FF66C4;            /* brand */
+    --purple-deep:#5B58D6;     /* buttons/text on white (AA) */
+    --purple-ink:#2A2768;
+    --lav-50:#F6F5FF;
+    --lav-100:#ECEBFD;
+    --pink-50:#FFF1F9;
+    --ink:#16152B;
+    --muted:#5E5D78;
+    --line:#E7E6F5;
+    --white:#fff;
+    --radius:22px;
+    --shadow:0 18px 50px -18px rgba(66,60,170,.28);
+    --grad:linear-gradient(135deg,var(--purple) 0%,#B478E0 55%,var(--pink) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1180px,92%);margin-inline:auto}
+  .eyebrow{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--purple-deep)}
+  h1,h2,h3{line-height:1.12;letter-spacing:-.015em}
+  h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-variation-settings:"opsz" 144}
+  h2{font-size:clamp(2rem,3.6vw,2.9rem);font-weight:500;margin:.6rem 0 1rem}
+  .lead{color:var(--muted);font-size:1.06rem}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:700;font-size:.98rem;transition:transform .2s,box-shadow .2s,background .2s;border:0;cursor:pointer;font-family:inherit}
+  .btn-primary{background:var(--purple-deep);color:#fff;box-shadow:0 12px 28px -10px rgba(91,88,214,.7)}
+  .btn-primary:hover{transform:translateY(-2px);background:#4D4AC4}
+  .btn-ghost{background:#fff;color:var(--purple-deep);box-shadow:0 8px 24px -12px rgba(42,39,104,.35)}
+  .btn-ghost:hover{transform:translateY(-2px)}
+  .btn-white{background:#fff;color:var(--purple-ink)}
+  .btn-white:hover{transform:translateY(-2px)}
+  .arrow{transition:transform .2s}
+  .btn:hover .arrow{transform:translateX(4px)}
+
+  /* ---------- NAV ---------- */
+  .nav-shell{position:absolute;top:22px;left:0;right:0;z-index:20}
+  .nav{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:999px;padding:10px 12px 10px 26px;box-shadow:0 14px 40px -20px rgba(42,39,104,.35)}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo-mark{width:42px;height:42px;border-radius:13px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.05rem;transform:rotate(-6deg)}
+  .logo-mark span{transform:rotate(6deg)}
+  .logo-text strong{display:block;font-family:"Fraunces",Georgia,serif;font-size:1.35rem;font-weight:500;letter-spacing:-.01em;line-height:1.1}
+  .logo-text small{font-size:.72rem;color:var(--muted);font-weight:600;letter-spacing:.04em}
+  #menu{display:flex;align-items:center;gap:34px;list-style:none;font-size:.93rem;font-weight:600}
+  #menu>li>a{color:#3a3956;transition:color .2s}
+  #menu>li>a:hover,#menu>li>a.active{color:var(--purple-deep)}
+  .nav .btn{padding:12px 22px;font-size:.9rem}
+  .menu-toggle{display:none;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--ink);padding:6px 10px}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;background:linear-gradient(180deg,var(--lav-50) 0%,#fff 100%);overflow:hidden;padding:170px 0 150px}
+  .hero::before{ /* brand panel, right side */
+    content:"";position:absolute;top:0;right:0;bottom:0;left:var(--panel-left,59%);
+    background:
+      radial-gradient(circle at 85% 85%,rgba(255,102,196,.55) 0,rgba(255,102,196,0) 45%),
+      linear-gradient(160deg,#9996F3 0%,var(--purple) 55%,#7A76E6 100%);
+  }
+  .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.28fr .72fr;gap:0;align-items:center}
+  .hero h1{font-size:clamp(3rem,7.2vw,7rem);font-weight:400;line-height:1.04;letter-spacing:-.03em;margin:0 0 30px}
+  .hero h1 .pre{display:block}
+  .hero h1 .line2{white-space:nowrap;margin-top:-.62em}
+  .hero h1 .line3{margin-top:-.32em}
+  .script-word{display:inline-block;height:1.25em;vertical-align:-.33em;margin-left:.08em;font-size:1.45em;line-height:1}
+  .script-word svg{height:100%;overflow:visible;display:block}
+  .script-word text{font-family:"Great Vibes",cursive;font-size:100px;letter-spacing:0;fill:#E0479F;stroke:#E0479F;stroke-width:1.2;paint-order:stroke}
+  .hero-copy{position:relative;z-index:3;min-width:0}
+  .hero .lead{max-width:470px;margin-bottom:38px;font-size:1.2rem;line-height:1.65}
+  .hero-ctas{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+  .play-btn{display:inline-flex;align-items:center;gap:12px;background:none;border:0;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;padding:0}
+  .play-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--purple-deep);box-shadow:0 10px 24px -10px rgba(42,39,104,.45);transition:transform .2s}
+  .play-ic svg{margin-left:3px}
+  .play-btn:hover .play-ic{transform:scale(1.08)}
+  /* video pop-up */
+  .vmodal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(14,12,40,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  .vmodal.open{opacity:1;visibility:visible}
+  .vmodal-frame{position:relative;width:min(1000px,100%);aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 40px 90px -20px rgba(0,0,0,.6);transform:scale(.96);transition:transform .3s}
+  .vmodal.open .vmodal-frame{transform:none}
+  .vmodal-frame iframe,.vmodal-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vmodal-close{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.4rem;cursor:pointer;line-height:1}
+  .vmodal-close:hover{background:rgba(255,255,255,.26)}
+  .text-link{font-weight:600;color:var(--ink);border-bottom:1.5px solid currentColor;padding-bottom:2px}
+  .text-link:hover .arrow{transform:translateX(4px)}
+  .text-link .arrow{display:inline-block}
+
+  /* cut-out portrait: stands free on the panel and fades into the cards below */
+  .hero-visual{position:relative;align-self:stretch;justify-self:end;width:760px;max-width:none;margin:-60px -110px -150px -150px;min-height:820px}
+  .hero-visual::before{ /* frosted glass disc behind her */
+    content:"";position:absolute;left:53%;top:6%;width:54%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),rgba(255,255,255,.14) 55%,rgba(255,255,255,.06) 100%);
+    border:1.5px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 30px rgba(255,255,255,.35),0 30px 60px -30px rgba(40,30,120,.35);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .hero-visual::after{ /* thin outer ring */
+    content:"";position:absolute;left:53%;top:2.5%;width:64%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:1px solid rgba(255,255,255,.4)}
+  .hero-cutout{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);z-index:1;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 86%,rgba(0,0,0,.55) 93%,transparent 100%);
+            mask-image:linear-gradient(to bottom,#000 0%,#000 86%,rgba(0,0,0,.55) 93%,transparent 100%)}
+
+  /* ---------- OVERLAP CARDS ---------- */
+  .overlap{position:relative;z-index:5;margin-top:-90px}
+  .overlap-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px}
+  .card-grad{background:var(--grad);color:#fff;border-radius:var(--radius);padding:38px 36px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .card-grad h2,.card-grad h3{font-size:1.4rem;font-weight:800;margin-bottom:10px}
+  .card-grad p{opacity:.95;font-size:.95rem;margin-bottom:22px;max-width:340px}
+  .sub-form{display:flex;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px;position:relative;z-index:1}
+  .sub-form input{flex:1;background:none;border:0;outline:0;color:#fff;padding:0 16px;font:inherit;font-size:.92rem;min-width:0}
+  .sub-form input::placeholder{color:rgba(255,255,255,.85)}
+  .sub-form button{background:#fff;color:var(--purple-ink);border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer}
+  .card-white{background:#fff;border-radius:var(--radius);padding:38px 36px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+  .checks{list-style:none;display:grid;gap:11px;font-size:.93rem;color:#3a3956;font-weight:500}
+  .checks li{display:flex;gap:10px;align-items:center}
+  .checks svg{flex:none;color:var(--purple-deep)}
+  .card-white h2,.card-white h3{font-size:1.4rem;font-weight:800;margin-bottom:10px}
+  .card-white p{color:var(--muted);font-size:.93rem;margin-bottom:16px}
+  .link{color:var(--purple-deep);font-weight:700;font-size:.92rem;display:inline-flex;gap:8px;align-items:center}
+  .link:hover .arrow{transform:translateX(4px)}
+
+  /* ---------- ABOUT ---------- */
+  section{padding:120px 0}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .about-visual{position:relative;height:560px}
+  .about-main{position:absolute;right:0;top:0;width:76%;height:88%;border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+  .about-main img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+  .about-small{position:absolute;left:0;bottom:0;width:46%;height:52%;border-radius:24px;overflow:hidden;border:8px solid #fff;box-shadow:var(--shadow)}
+  .about-badges{position:absolute;right:4%;bottom:calc(12% - 62px);display:flex;gap:14px;align-items:center;z-index:3}
+  .about-badges img{height:124px;width:auto;filter:drop-shadow(0 12px 18px rgba(22,21,43,.28))}
+  .about-small img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+  .about-badge{position:absolute;left:34%;bottom:46%;width:150px;height:150px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-content:center;text-align:center;border:6px solid #fff;box-shadow:var(--shadow);z-index:3}
+  .about-badge strong{font-size:2.2rem;font-weight:800;line-height:1}
+  .about-badge small{font-size:.75rem;font-weight:600;opacity:.95;line-height:1.3;margin-top:4px}
+  .features{display:grid;gap:22px;margin-top:30px}
+  .feature{display:flex;gap:18px;align-items:flex-start}
+  .feature .ic{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--lav-100);color:var(--purple-deep)}
+  .feature:nth-child(2) .ic{background:var(--pink-50);color:#D93A9B}
+  .feature h3,.feature h4{font-size:1.05rem;font-weight:700;margin-bottom:2px}
+  .feature p{color:var(--muted);font-size:.93rem}
+
+  /* ---------- STATS ---------- */
+  .stats{padding:0 0 110px}
+  .stats-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:46px 0}
+  .stat{text-align:center;padding:0 10px}
+  .stat + .stat{border-left:1px solid var(--line)}
+  .stat strong{font-size:2.4rem;font-weight:800;letter-spacing:-.02em}
+  .stat strong sup{color:var(--pink);font-size:.6em}
+  .stat p{color:var(--muted);font-size:.9rem}
+
+  /* ---------- SERVICES ---------- */
+  .services{background:linear-gradient(180deg,var(--lav-50),#fff)}
+  .center{text-align:center;max-width:640px;margin:0 auto 64px}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .svc{background:#fff;border-radius:var(--radius);padding:52px 30px 32px;position:relative;box-shadow:0 10px 40px -24px rgba(42,39,104,.35);transition:transform .25s,box-shadow .25s;margin-top:26px}
+  .svc:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .svc .ic{position:absolute;top:-28px;left:30px;width:58px;height:58px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;border:6px solid var(--lav-50);box-sizing:content-box}
+  .svc:nth-child(even) .ic{background:var(--pink)}
+  .svc h3{font-size:1.18rem;font-weight:700;margin-bottom:8px}
+  .svc p{color:var(--muted);font-size:.93rem;margin-bottom:18px}
+  .svc-featured{background:var(--grad);color:#fff}
+  .svc-featured p{color:rgba(255,255,255,.92)}
+  .svc-featured .link{color:#fff}
+  .svc-featured .ic{background:#fff !important;color:var(--purple-deep)}
+
+  /* ---------- MISSION ---------- */
+  .mission{padding:150px 0 40px}
+  .mission-card{position:relative;background:linear-gradient(120deg,#7774E8 0%,var(--purple) 55%,#A57BE6 100%);border-radius:32px;color:#fff;
+    display:grid;grid-template-columns:340px 1fr;align-items:center;min-height:300px;box-shadow:var(--shadow)}
+  .mission-photo{align-self:end;justify-self:center;height:360px;width:auto;margin-top:-90px;filter:drop-shadow(0 20px 30px rgba(30,25,90,.35))}
+  .mission-text{padding:50px 60px 50px 20px}
+  .mission-list{list-style:none}
+  .mission-list li{font-family:"Fraunces",Georgia,serif;font-size:clamp(1.8rem,3.4vw,3rem);font-weight:400;letter-spacing:-.02em;line-height:1.12}
+  .mission-list li:nth-child(2){padding-left:1.2em}
+  .mission-list li:nth-child(3){padding-left:2.4em}
+  .mission-line{margin-top:28px;font-size:.95rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85);font-weight:600}
+  @media (max-width:820px){
+    .mission{padding-top:170px}
+    .mission-card{grid-template-columns:1fr;text-align:center}
+    .mission-photo{height:300px;margin-top:-150px;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+    .mission-text{padding:20px 28px 44px}
+    .mission-list li:nth-child(n){padding-left:0}
+  }
+  /* ---------- PROCESS ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;counter-reset:s}
+  .step{padding:34px 30px;border-radius:var(--radius);border:1px solid var(--line);position:relative}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:"Fraunces",Georgia,serif;font-size:2.6rem;font-weight:400;color:var(--purple-deep);display:block;margin-bottom:12px}
+  .step h3{font-size:1.15rem;font-weight:700;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:.93rem}
+
+  /* ---------- QUOTE / CTA ---------- */
+  .cta{padding:0 0 120px}
+  .cta-box{background:var(--grad);border-radius:32px;display:grid;grid-template-columns:1.2fr .8fr;overflow:hidden;color:#fff;position:relative}
+  .cta-text{padding:70px 60px;position:relative;z-index:1}
+  .cta-text blockquote{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.35;margin:14px 0 18px}
+  .cta-text .who{opacity:.9;font-size:.92rem;margin-bottom:30px}
+  .cta-text .eyebrow{color:#fff}
+  .cta-photo{position:relative;min-height:380px}
+  .cta-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--lav-50)}
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+  .contact-list{display:grid;gap:16px;margin-top:30px}
+  .contact-item{display:flex;gap:16px;align-items:center;background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 10px 30px -22px rgba(42,39,104,.4);transition:transform .2s}
+  .contact-item:hover{transform:translateX(4px)}
+  .contact-item .ic{width:46px;height:46px;border-radius:14px;background:var(--lav-100);color:var(--purple-deep);display:grid;place-items:center;flex:none}
+  .contact-item small{display:block;color:var(--muted);font-size:.8rem}
+  .contact-item strong{font-size:.98rem;font-weight:700;word-break:break-word}
+  form.enquiry{background:#fff;border-radius:26px;padding:40px;box-shadow:var(--shadow);display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  form.enquiry h2,form.enquiry h3{grid-column:1/-1;font-size:1.35rem;font-weight:800}
+  .field{display:grid;gap:6px}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:.82rem;font-weight:700;color:#3a3956}
+  .field input,.field select,.field textarea{width:100%;font:inherit;font-size:.95rem;padding:13px 16px;border-radius:14px;border:1.5px solid var(--line);background:#FBFBFF;color:var(--ink);outline:0;transition:border-color .2s,box-shadow .2s}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple);box-shadow:0 0 0 4px rgba(135,133,238,.18)}
+  .field textarea{min-height:120px;resize:vertical}
+  form.enquiry .btn{grid-column:1/-1;justify-content:center}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:#C9C8DE;padding:70px 0 30px;font-size:.92rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1)}
+  footer .logo-text strong{color:#fff}
+  footer .logo-text small{color:#A9A8C4}
+  footer .foot-h{color:#fff;font-size:.95rem;margin-bottom:14px}
+  footer ul{list-style:none;display:grid;gap:9px}
+  footer a:hover{color:#fff}
+  .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:24px;font-size:.84rem;color:#8F8EAA}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+  /* ---------- MEGA MENU ---------- */
+  .nav{position:relative}
+  #menu>li{position:static}
+  .mega-trigger{display:inline-flex;align-items:center;gap:7px;background:none;border:0;font:inherit;color:#3a3956;cursor:pointer;padding:0;transition:color .2s}
+  .mega-trigger:hover,.has-mega.open .mega-trigger{color:var(--purple-deep)}
+  .mega-trigger .chev{transition:transform .25s}
+  .has-mega.open .chev{transform:rotate(180deg)}
+  .mega{position:absolute;top:calc(100% + 14px);left:0;right:0;background:#fff;border-radius:30px;box-shadow:0 40px 80px -30px rgba(42,39,104,.45);padding:22px;display:grid;grid-template-columns:230px 1fr 270px;gap:30px;
+    opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .22s,transform .22s,visibility .22s;font-weight:400}
+  .mega::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+  .has-mega.open .mega{opacity:1;visibility:visible;transform:none}
+  .mega-services{grid-template-columns:1fr 250px}
+  .mega-videos{grid-template-columns:1fr}
+  .mega-col{padding:12px 4px;min-width:0}
+  .mega-label{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--purple-deep);margin-bottom:14px}
+  .mega-links{list-style:none;display:grid;gap:4px}
+  .mega-two{grid-template-columns:1fr 1fr;column-gap:14px}
+  .mega-links a{display:block;padding:11px 14px;border-radius:16px;transition:background .2s}
+  .mega-links a:hover,.mega-links a:focus-visible{background:#F3F2FE}
+  .mega-links strong{display:block;font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:1.08rem;color:var(--ink);letter-spacing:-.01em}
+  .mega-links span{display:block;font-size:.86rem;color:var(--muted);margin-top:2px}
+  .mega-badges{display:flex;gap:10px;margin:16px 0 0 14px}
+  .mega-badges img{height:54px;width:auto}
+  .mega-photo{position:relative;border-radius:22px;overflow:hidden;min-height:300px;display:block}
+  .mega-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .mega-photo:hover img{transform:scale(1.04)}
+  .mega-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(20,17,60,.75))}
+  .mega-photo-cap{position:absolute;left:20px;bottom:18px;z-index:1;color:#fff;font-family:"Fraunces",Georgia,serif;font-size:1.6rem;line-height:1.1}
+  .mega-photo-cap small{display:block;font-family:inherit;font-size:.8rem;opacity:.85;margin-bottom:4px}
+  .mega-promo{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(150deg,#7774E8,var(--purple) 55%,#A57BE6);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;padding:20px}
+  .mega-promo img{position:absolute;right:-6px;top:6px;height:72%;width:auto}
+  .mega-promo span{position:relative;font-size:.88rem;opacity:.95}
+  .mega-promo strong{display:block;font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:1.3rem;margin-bottom:4px}
+  .mega-cta{background:#F3F2FE;border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;align-items:flex-start}
+  .mega-cta .mega-cta-title{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:1.35rem;line-height:1.2;color:var(--ink);letter-spacing:-.01em}
+  .mega-cta>p:not(.mega-label){font-size:.9rem;color:var(--muted);margin:8px 0 18px}
+  .mega-cta .btn{padding:12px 20px;font-size:.88rem}
+  .mega-contact{list-style:none;margin-top:auto;padding-top:18px;display:grid;gap:6px;font-size:.88rem}
+  .mega-contact a{color:var(--purple-deep);font-weight:600}
+  .mega-row{display:flex;justify-content:space-between;align-items:baseline}
+  .mega-all{font-size:.9rem;font-weight:600;color:var(--purple-deep)}
+  .mega-vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .mega-vid{background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+  .mega-vthumb{position:relative;display:block;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#E9E7FB}
+  .mega-vthumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .mega-vid:hover .mega-vthumb img{transform:scale(1.05)}
+  .mega-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:var(--purple-deep);display:grid;place-items:center}
+  .mega-play svg{margin-left:2px}
+  .mega-vtitle{display:block;margin-top:10px;font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:1rem;line-height:1.3}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1020px){
+    #menu{display:none}
+    #menu.open{display:flex;flex-direction:column;align-items:stretch;gap:18px;position:absolute;top:76px;left:0;right:0;background:#fff;padding:26px 30px;border-radius:24px;box-shadow:var(--shadow)}
+    .menu-toggle{display:block}
+    #menu.open{max-height:calc(100vh - 120px);overflow:auto}
+    .mega-trigger{width:100%;justify-content:space-between}
+    .mega{position:static;display:none;opacity:1;visibility:visible;transform:none;box-shadow:none;padding:6px 0 0;grid-template-columns:1fr;gap:12px}
+    .has-mega.open .mega{display:grid}
+    .mega-photo,.mega-promo,.mega-badges,.mega-cta{display:none}
+    .mega-col{padding:0}
+    .mega-label{display:none}
+    .mega-row .mega-all{margin:0 0 8px 14px}
+    .mega-two{grid-template-columns:1fr}
+    .mega-links a{padding:9px 14px}
+    .mega-vgrid{grid-template-columns:1fr 1fr;gap:12px}
+    .mega-vid:nth-child(3){display:none}
+    .mega-vtitle{font-size:.88rem}
+    .nav .btn{display:none}
+    .hero{padding:140px 0 130px}
+    .hero::before{top:auto;height:560px;left:0;width:100%}
+    .hero-grid{grid-template-columns:1fr;gap:60px}
+    .hero h1{font-size:10.5vw}
+    .hero .lead{max-width:600px}
+    .hero-visual{justify-self:center;margin:0 0 -130px;min-height:0;height:680px;width:100%;max-width:100%}
+    .overlap-grid,.about-grid,.contact-grid,.cta-box{grid-template-columns:1fr}
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}
+    .stats-row{grid-template-columns:1fr 1fr;gap:30px 0}
+    .stat:nth-child(3){border-left:0}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .about-visual{height:500px;max-width:540px;margin:0 auto;width:100%}
+  }
+  @media (max-width:640px){
+    section{padding:90px 0}
+    .card-white{grid-template-columns:1fr;padding:30px 26px}
+    .card-grad{padding:30px 26px}
+    .svc-grid{grid-template-columns:1fr}
+    form.enquiry{grid-template-columns:1fr;padding:28px 22px}
+    .cta-text{padding:50px 28px}
+    .foot-grid{grid-template-columns:1fr}
+    .hero-visual{height:560px}
+    .hero h1{font-size:11vw}
+    .hero::before{height:450px}
+    .about-visual{height:420px}
+    .about-badges img{height:88px}
+    .about-badges{bottom:calc(12% - 44px);gap:10px}
+    .about-badge{width:120px;height:120px}
+    .about-badge strong{font-size:1.8rem}
+    .logo-text small{display:none}
+  }
+  /* ---------- INNER PAGE HERO ---------- */
+  .page-hero{padding:180px 0 30px;background:linear-gradient(180deg,var(--lav-50),#fff)}
+  .page-hero .wrap>div{max-width:760px}
+  .page-hero h1{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:clamp(2.6rem,5.6vw,4.8rem);line-height:1.02;letter-spacing:-.03em;margin:14px 0 18px}
+  .page-hero p{font-size:1.15rem;line-height:1.65;color:var(--muted);max-width:620px}
+  .page-hero + section,.page-hero + div{padding-top:60px}
+  .mega-trigger.is-active{color:var(--purple-deep)}
+  @media (max-width:1020px){.page-hero{padding-top:140px}}
+  /* ---------- FOOTER WORDMARK ---------- */
+  footer{overflow:hidden;padding-bottom:0}
+  .foot-mark{display:block;margin:60px 0 -0.16em;text-align:center;white-space:nowrap;font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:16.2vw;line-height:.9;letter-spacing:-.045em;
+    background:linear-gradient(180deg,rgba(237,234,226,.62) 0%,rgba(237,234,226,.22) 45%,rgba(237,234,226,.04) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-text-stroke:1px rgba(255,255,255,.28);filter:drop-shadow(0 -1px 0 rgba(255,255,255,.18)) drop-shadow(0 20px 40px rgba(0,0,0,.35));position:relative;user-select:none}
+  footer{position:relative}
+  footer::after{content:"";position:absolute;left:50%;bottom:-18vw;width:70vw;height:34vw;transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(closest-side,rgba(135,133,238,.32),rgba(255,102,196,.12) 60%,transparent);filter:blur(30px);pointer-events:none}
+  footer>.wrap{position:relative;z-index:1}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav-shell">
+  <nav class="wrap nav" aria-label="Main">
+    <a href="/index.html" class="logo" aria-label="Taiye Aluko home">
+      <div class="logo-text"><strong>Taiye Aluko</strong><small>COACH T · RAREGEMS</small></div>
+    </a>
+    <ul id="menu">
+      <li><a href="/index.html">Home</a></li>
+      <li class="has-mega">
+        <button type="button" class="mega-trigger" aria-expanded="false" aria-controls="mega-about">About <svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="mega" id="mega-about">
+          <a class="mega-photo" href="/about.html"><img src="/assets/taiye-portrait.webp" alt="" loading="lazy"><span class="mega-photo-cap"><small>Meet</small>Coach T</span></a>
+          <div class="mega-col">
+            <p class="mega-label">Get to know her</p>
+            <ul class="mega-links">
+              <li><a href="/about.html"><strong>About Coach T</strong><span>Twenty years helping couples and leaders</span></a></li>
+              <li><a href="/contact.html"><strong>Contact</strong><span>Email, phone or send an enquiry</span></a></li>
+            </ul>
+            <div class="mega-badges"><img src="/assets/badge-genos.webp" alt="Certified Genos Emotional Intelligence Practitioner" loading="lazy"><img src="/assets/badge-brainz.webp" alt="Brainz Magazine Executive Contributor" loading="lazy"></div>
+          </div>
+          <div class="mega-cta">
+            <p class="mega-label">Work with Coach T</p>
+            <p class="mega-cta-title">Ready for your first conversation?</p>
+            <p>Book a discovery call, or reach out directly.</p>
+            <a href="/contact.html" class="btn btn-primary">Book a session <span class="arrow">→</span></a>
+            <ul class="mega-contact">
+              <li><a href="mailto:raregemscc@gmail.com">raregemscc@gmail.com</a></li>
+              <li><a href="tel:+2349059250546">0905 925 0546</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li class="has-mega">
+        <button type="button" class="mega-trigger" aria-expanded="false" aria-controls="mega-services">Services <svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="mega mega-services" id="mega-services">
+          <div class="mega-col">
+            <div class="mega-row"><p class="mega-label">How I can help</p><a class="mega-all" href="/services.html">All services →</a></div>
+            <ul class="mega-links mega-two"><li><a href="/services.html#marriage-preparation"><strong>Marriage Preparation</strong><span>For engaged couples, before they say “I do”</span></a></li><li><a href="/services.html#marriage-counselling"><strong>Marriage Enrichment &amp; Counselling</strong><span>Reconnect, heal and grow together</span></a></li><li><a href="/services.html#executive-coaching"><strong>Executive Coaching</strong><span>Clarity and confidence for leaders</span></a></li><li><a href="/services.html#emotional-intelligence"><strong>Emotional Intelligence</strong><span>Self-awareness, empathy, control</span></a></li><li><a href="/services.html#purpose-coaching"><strong>Purpose &amp; Life Coaching</strong><span>Find direction and live it out</span></a></li><li><a href="/services.html#speaking"><strong>Speaking &amp; Training</strong><span>Book Coach T for your event</span></a></li></ul>
+          </div>
+          <a class="mega-photo" href="/contact.html"><img src="/assets/taiye-smile.webp" alt="" loading="lazy"><span class="mega-photo-cap"><small>Not sure where to start?</small>Let’s talk</span></a>
+        </div>
+      </li>
+      <li class="has-mega">
+        <button type="button" class="mega-trigger" aria-expanded="false" aria-controls="mega-videos">Videos <svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="mega mega-videos" id="mega-videos">
+          <div class="mega-col">
+            <div class="mega-row"><p class="mega-label">Latest videos</p><a class="mega-all" href="/videos.html">All videos →</a></div>
+            <div class="mega-vgrid"><button type="button" class="mega-vid" data-video="hGI3wUW5r1o"><span class="mega-vthumb"><img src="https://i.ytimg.com/vi/hGI3wUW5r1o/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="mega-play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></span><span class="mega-vtitle">Therapy Talk: Is It Helping or Hurting Your Love Life?</span></button><button type="button" class="mega-vid" data-video="VsbLO-j4IC4"><span class="mega-vthumb"><img src="https://i.ytimg.com/vi/VsbLO-j4IC4/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="mega-play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></span><span class="mega-vtitle">He Was a Good Man. Why Couldn't She Love Him?</span></button><button type="button" class="mega-vid" data-video="J8lisQYSZHU"><span class="mega-vthumb"><img src="https://i.ytimg.com/vi/J8lisQYSZHU/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="mega-play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></span><span class="mega-vtitle">He Was Tired of Her Threats. So He Ended It.</span></button></div>
+          </div>
+        </div>
+      </li>
+      <li><a href="/contact.html" >Contact</a></li>
+    </ul>
+    <a href="/contact.html" class="btn btn-primary">Book a Session <span class="arrow">→</span></a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ================= PAGE HERO ================= -->
+<div class="page-hero">
+  <div class="wrap"><div>
+    <span class="eyebrow">Error 404</span>
+    <h1>This page has moved on</h1>
+    <p>The page you were looking for isn’t here. Let’s get you back on track.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:30px">
+      <a href="/" class="btn btn-primary">Go to the homepage <span class="arrow">→</span></a>
+      <a href="/contact.html" class="btn btn-white" style="box-shadow:0 0 0 1px rgba(42,39,104,.15)">Contact Coach T</a>
+    </div>
+  </div></div>
+</div>
+
+</main>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer role="contentinfo">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="/index.html" class="logo">
+          <div class="logo-text"><strong>Taiye Aluko</strong><small>COACH T · RAREGEMS</small></div>
+        </a>
+        <p style="margin-top:18px;max-width:340px">RareGems Counselling &amp; Coaching. Unleashing potential, saving relationships, enriching lives. I help you thrive in life &amp; marriage.</p>
+      </div>
+      <div>
+        <p class="foot-h">Explore</p>
+        <ul><li><a href="/about.html">About Coach T</a></li><li><a href="/services.html">Services</a></li><li><a href="/videos.html">Videos</a></li><li><a href="/contact.html">Contact</a></li></ul>
+      </div>
+      <div>
+        <p class="foot-h">Contact</p>
+        <ul><li><a href="mailto:raregemscc@gmail.com">raregemscc@gmail.com</a></li><li><a href="tel:+2349059250546">0905 925 0546</a></li><li><a href="https://www.linkedin.com/in/taiye-aluko-347ba71b4/" target="_blank" rel="noopener">LinkedIn</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr">2026</span> RareGems Counselling &amp; Coaching. All rights reserved.</span>
+      <span>Certified Marriage &amp; Executive Coach</span>
+    </div>
+  </div>
+  <div class="foot-mark" aria-hidden="true">Taiye Aluko</div>
+</footer>
+
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Video: Taiye Aluko" aria-hidden="true">
+  <button class="vmodal-close" type="button" aria-label="Close video">✕</button>
+  <div class="vmodal-frame"></div>
+</div>
+
+<script>
+  // mega menu: hover on desktop, click/tap everywhere, Esc and outside click close
+  (function(){
+    const items=[...document.querySelectorAll('.has-mega')], wide=matchMedia('(min-width:1021px)');
+    let t;
+    const set=(li,o)=>{li.classList.toggle('open',o);li.querySelector('.mega-trigger').setAttribute('aria-expanded',o)};
+    const closeAll=x=>items.forEach(li=>li!==x&&set(li,false));
+    items.forEach(li=>{
+      const b=li.querySelector('.mega-trigger');
+      b.addEventListener('click',()=>{const o=Date.now()-(li._hov||0)<600?true:!li.classList.contains('open');closeAll(li);set(li,o)});
+      li.addEventListener('mouseenter',()=>{if(!wide.matches)return;clearTimeout(t);if(!li.classList.contains('open'))li._hov=Date.now();closeAll(li);set(li,true)});
+      li.addEventListener('mouseleave',()=>{if(!wide.matches)return;t=setTimeout(()=>set(li,false),180)});
+      li.querySelectorAll('a,.mega-vid').forEach(a=>a.addEventListener('click',()=>set(li,false)));
+    });
+    document.addEventListener('click',e=>{if(!e.target.closest('.has-mega'))closeAll()});
+    addEventListener('keydown',e=>{if(e.key==='Escape'){const o=items.find(li=>li.classList.contains('open'));if(o){set(o,false);o.querySelector('.mega-trigger').focus()}}});
+  })();
+
+  // mobile menu
+  const toggle=document.querySelector('.menu-toggle'),menu=document.getElementById('menu');
+  toggle.addEventListener('click',()=>{const o=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',o);toggle.textContent=o?'✕':'☰'});
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');toggle.textContent='☰';toggle.setAttribute('aria-expanded',false)}));
+
+  // video pop-up. YouTube for now; set data-mp4 on the button to a self-hosted file for a player with no YouTube branding at all
+  (function(){
+    const modal=document.getElementById('vmodal'), frame=modal.querySelector('.vmodal-frame'), closeBtn=modal.querySelector('.vmodal-close');
+    let opener=null;
+    function open(btn){
+      opener=btn;
+      if(btn.dataset.mp4){frame.innerHTML=`<video src="/${btn.dataset.mp4}" controls autoplay playsinline></video>`}
+      else{const q='autoplay=1&rel=0&iv_load_policy=3&playsinline=1&color=white&cc_load_policy=0';
+        frame.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${btn.dataset.video}?${q}" title="Taiye Aluko video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}
+      modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';closeBtn.focus();
+    }
+    function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';setTimeout(()=>frame.innerHTML='',300);opener&&opener.focus()}
+    document.querySelectorAll('[data-video],[data-mp4]').forEach(b=>b.addEventListener('click',()=>open(b)));
+    closeBtn.addEventListener('click',close);
+    modal.addEventListener('click',e=>{if(e.target===modal)close()});
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+  })();
+
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
