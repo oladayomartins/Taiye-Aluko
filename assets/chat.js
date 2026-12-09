@@ -59,20 +59,22 @@
       <span class="lbl">Chat with Coach T</span>
       <span class="cta-orb" aria-hidden="true"><i class="cta-ripple"></i><i class="cta-ripple r2"></i><span class="cta-ring"></span>${AV}<span class="cta-dot"></span><span class="cta-wave">👋</span></span>
     </button>
-    <section class="cta-chat-panel" id="cta-chat-panel" role="dialog" aria-label="Chat with Coach T’s assistant">
+    <div class="cta-chat-panel" id="cta-chat-panel" role="dialog" aria-label="Chat with Coach T’s assistant">
       <div class="cta-chat-head">
         <span class="cta-head-av" aria-hidden="true">${AV}<span class="cta-dot"></span></span>
-        <div><strong>Coach T’s assistant</strong><span class="cta-status">Online · replies instantly</span></div>
+        <div class="cta-head-txt"><strong>Coach T’s assistant</strong><span class="cta-status">Online · replies instantly</span></div>
         <button type="button" class="cta-chat-x" aria-label="Close chat">×</button>
       </div>
       <div class="cta-chat-log" role="log" aria-live="polite"></div>
       <form class="cta-chat-form">
         <label for="cta-chat-input" class="sr-only-chat">Your message</label>
-        <textarea id="cta-chat-input" rows="1" maxlength="600" placeholder="Type your question…"></textarea>
+        <div class="cta-inputwrap">
+        <textarea id="cta-chat-input" rows="1" maxlength="600" placeholder="Ask a question or type “book”…" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"></textarea>
         <button type="submit" class="cta-chat-send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
       </form>
-      <p class="cta-chat-note">Automated assistant. Please don’t share sensitive details here.</p>
-    </section>`;
+      <p class="cta-chat-note">Automated assistant · answers from this site and her LinkedIn</p>
+    </div>`;
   document.body.appendChild(root);
   const $ = (s) => root.querySelector(s);
   const log = $(".cta-chat-log"), form = $(".cta-chat-form"), input = $("#cta-chat-input"), launch = $(".cta-chat-launch");
@@ -211,7 +213,7 @@
   }
 
   function render() {
-    log.innerHTML = "";
+    log.innerHTML = `<div class="cta-intro">${AV}<strong>Taiye Aluko · Coach T</strong><span>Certified marriage &amp; executive coach</span></div>`;
     draw({ t: "bot", text: GREETING });
     st.log.forEach(draw);
     if (!st.log.length) chips(KB.chips);
