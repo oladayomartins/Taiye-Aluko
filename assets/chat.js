@@ -47,16 +47,22 @@
   const save = () => { try { st.log = st.log.slice(-60); sessionStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
 
   /* ---------- UI ---------- */
+  const AV = '<span class="cta-av"><img src="/assets/taiye-avatar.webp" alt="" width="96" height="96" decoding="async"></span>';
   const root = document.createElement("div");
   root.className = "cta-chat";
   root.innerHTML = `
-    <button type="button" class="cta-chat-launch" aria-expanded="false" aria-controls="cta-chat-panel">
-      <span class="cta-chat-av" aria-hidden="true">T</span><span class="lbl">Ask Coach T’s assistant</span>
+    <div class="cta-nudge" hidden>
+      <button type="button" class="cta-nudge-x" aria-label="Dismiss">×</button>
+      <button type="button" class="cta-nudge-body"><strong>Hi there 👋</strong> Questions about coaching, or ready to book? I can help.</button>
+    </div>
+    <button type="button" class="cta-chat-launch" aria-expanded="false" aria-controls="cta-chat-panel" aria-label="Chat with Coach T’s assistant">
+      <span class="lbl">Chat with Coach T</span>
+      <span class="cta-orb" aria-hidden="true"><i class="cta-ripple"></i><i class="cta-ripple r2"></i><span class="cta-ring"></span>${AV}<span class="cta-dot"></span><span class="cta-wave">👋</span></span>
     </button>
     <section class="cta-chat-panel" id="cta-chat-panel" role="dialog" aria-label="Chat with Coach T’s assistant">
       <div class="cta-chat-head">
-        <span class="cta-chat-av" aria-hidden="true">T</span>
-        <div><strong>Coach T’s assistant</strong><span>Answers from this website and her LinkedIn</span></div>
+        <span class="cta-head-av" aria-hidden="true">${AV}<span class="cta-dot"></span></span>
+        <div><strong>Coach T’s assistant</strong><span class="cta-status">Online · replies instantly</span></div>
         <button type="button" class="cta-chat-x" aria-label="Close chat">×</button>
       </div>
       <div class="cta-chat-log" role="log" aria-live="polite"></div>
@@ -82,7 +88,14 @@
     const d = document.createElement("div");
     d.className = "cta-msg " + (e.t === "me" ? "me" : "bot");
     d.innerHTML = e.t === "me" ? esc(e.text) : linkify(e.text);
-    log.appendChild(d);
+    if (e.t === "me") log.appendChild(d);
+    else {
+      const row = document.createElement("div");
+      row.className = "cta-row";
+      row.innerHTML = AV;
+      row.appendChild(d);
+      log.appendChild(row);
+    }
     log.scrollTop = log.scrollHeight;
   }
   function add(e) { st.log.push(e); save(); draw(e); }
@@ -182,10 +195,12 @@
     add({ t: "me", text });
     busy = true;
     const typing = document.createElement("div");
-    typing.className = "cta-typing"; typing.innerHTML = "<i></i><i></i><i></i>";
+    typing.className = "cta-row"; typing.innerHTML = AV + '<div class="cta-typing"><i></i><i></i><i></i></div>';
     log.appendChild(typing); log.scrollTop = log.scrollHeight;
+    setStatus("typing");
     setTimeout(() => {
       typing.remove();
+      setStatus("online");
       const [msg, next, card] = reply(text);
       add({ t: "bot", text: msg });
       if (card) add({ t: "card", b: card });
@@ -201,7 +216,31 @@
     st.log.forEach(draw);
     if (!st.log.length) chips(KB.chips);
   }
-  function open() { root.classList.add("open"); launch.setAttribute("aria-expanded", "true"); if (!log.childElementCount) render(); setTimeout(() => input.focus(), 50); }
+  const status = $(".cta-status");
+  function setStatus(s) {
+    root.classList.toggle("is-typing", s === "typing");
+    root.classList.toggle("is-listening", s === "listening");
+    status.textContent = s === "typing" ? "Typing…" : s === "listening" ? "Listening…" : "Online · replies instantly";
+  }
+  input.addEventListener("input", () => { if (!busy) setStatus(input.value.trim() ? "listening" : "online"); });
+
+  /* greeting nudge: once per visit, after a short pause */
+  const nudge = $(".cta-nudge");
+  const hideNudge = () => { nudge.classList.remove("show"); setTimeout(() => (nudge.hidden = true), 300); try { sessionStorage.setItem(KEY + "-nudged", "1"); } catch {} };
+  let nudgeSeen = false; try { nudgeSeen = !!sessionStorage.getItem(KEY + "-nudged"); } catch {}
+  if (!nudgeSeen && !st.log.length) setTimeout(() => {
+    if (root.classList.contains("open")) return;
+    nudge.hidden = false; requestAnimationFrame(() => nudge.classList.add("show"));
+    root.classList.add("waving"); setTimeout(() => root.classList.remove("waving"), 2400);
+  }, 5000);
+  $(".cta-nudge-x").addEventListener("click", hideNudge);
+  $(".cta-nudge-body").addEventListener("click", () => { hideNudge(); open(); });
+
+  function open() {
+    if (!nudge.hidden) hideNudge();
+    launch.classList.add("pop");
+    setTimeout(() => { launch.classList.remove("pop"); root.classList.add("open"); launch.setAttribute("aria-expanded", "true"); if (!log.childElementCount) render(); setTimeout(() => input.focus(), 50); }, 160);
+  }
   function close() { root.classList.remove("open"); launch.setAttribute("aria-expanded", "false"); launch.focus(); }
 
   launch.addEventListener("click", open);
